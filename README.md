@@ -21,7 +21,7 @@ Presentations where every slide is an editable Excalidraw canvas. Each presentat
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Browser
         UI["React app<br/>slide list + presenter"]
         EX["Excalidraw<br/>one canvas per slide"]
