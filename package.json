@@ -1,0 +1,35 @@
+{
+  "name": "excali-slides",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node bin/excali-slides.js",
+    "prod": "npm run build && npm start",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "mcp-excalidraw-server": "^2.2.0"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^8.4.2"
+  },
+  "description": "Presentations where every slide is an Excalidraw canvas",
+  "bin": {
+    "excali-slides": "bin/excali-slides.js"
+  },
+  "files": [
+    "bin",
+    "server",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  }
+}

@@ -1,0 +1,149 @@
+* { box-sizing: border-box; }
+
+/* App colours. Dark is the default; the light set is used when the Excalidraw theme is light. */
+:root {
+  --bg: #121212; --panel: #1b1b1f; --panel-2: #232329; --border: #2e2e36;
+  --text: #e4e4ea; --muted: #8a8a96; --btn: #26262c; --btn-hover: #31313a;
+  --accent: #a8a5ff; --accent-strong: #6965db; --thumb-bg: #121212;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #ffffff; --panel: #fafafc; --panel-2: #f4f4f7; --border: #e3e3e8;
+  --text: #1e1e1e; --muted: #777; --btn: #ffffff; --btn-hover: #f0f0f5;
+  --accent: #6965db; --accent-strong: #6965db; --thumb-bg: #ffffff;
+  color-scheme: light;
+}
+html, body { background: var(--bg); color: var(--text); }
+html, body, #root { margin: 0; height: 100%; font-family: system-ui, -apple-system, sans-serif; }
+
+.app { display: flex; flex-direction: column; height: 100%; }
+
+.toolbar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--panel);
+}
+.toolbar .brand { margin-right: 12px; }
+.toolbar .spacer { flex: 1; }
+.toolbar button, .add-slide {
+  font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--btn); color: var(--text); cursor: pointer;
+}
+.toolbar button:hover, .add-slide:hover { background: var(--btn-hover); }
+.toolbar button.primary { background: var(--accent-strong); color: #fff; border-color: var(--accent-strong); }
+.toolbar button.primary:hover { background: #5b57d1; }
+
+.body { flex: 1; display: flex; min-height: 0; }
+
+.sidebar {
+  width: 220px; flex-shrink: 0; overflow-y: auto; padding: 12px;
+  border-right: 1px solid var(--border); background: var(--panel-2);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.slide-item {
+  position: relative; display: flex; gap: 6px; align-items: flex-start;
+  cursor: pointer; border-radius: 8px; padding: 4px;
+}
+.slide-item .num { width: 16px; font-size: 12px; color: var(--muted); padding-top: 4px; text-align: right; }
+.slide-item.active .thumb { outline: 2px solid var(--accent); }
+.thumb {
+  flex: 1; aspect-ratio: 16 / 9; border-radius: 6px; border: 1px solid var(--border); background: var(--thumb-bg) !important;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.thumb-svg { width: 100%; height: 100%; display: flex; }
+.thumb-svg svg { width: 100%; height: 100%; }
+.thumb-empty { font-size: 11px; color: var(--muted); }
+.slide-actions {
+  position: absolute; right: 8px; bottom: 8px; display: none; gap: 2px;
+}
+.slide-item:hover .slide-actions { display: flex; }
+.slide-actions button {
+  font-size: 11px; width: 22px; height: 22px; padding: 0; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--btn); color: var(--text); cursor: pointer;
+}
+.slide-actions button:disabled { opacity: 0.35; cursor: default; }
+
+.editor { flex: 1; min-width: 0; position: relative; }
+
+/* Present mode */
+.presenter { position: fixed; inset: 0; background: var(--bg); }
+.presenter.view .excalidraw .App-menu,
+.presenter.view .excalidraw .layer-ui__wrapper__footer,
+.presenter.view .excalidraw .App-toolbar-container,
+.presenter .excalidraw .disable-zen-mode,
+.presenter .excalidraw .help-icon { display: none !important; }
+.presenter-hud {
+  position: fixed; right: 16px; bottom: 12px; z-index: 10;
+  font-size: 13px; color: var(--muted); background: var(--panel);
+  border: 1px solid var(--border); padding: 4px; border-radius: 8px;
+  display: flex; align-items: center; gap: 4px; opacity: 0.35; transition: opacity 0.15s;
+}
+.presenter-hud:hover, .presenter.draw .presenter-hud { opacity: 1; }
+.presenter-hud span { padding: 0 6px; }
+.presenter-hud button {
+  font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid transparent; background: transparent; color: var(--text);
+}
+.presenter-hud button:hover { background: var(--btn-hover); }
+.presenter-hud button:disabled { opacity: 0.3; cursor: default; }
+.presenter-hud button.active { background: var(--accent-strong); color: #fff; }
+
+/* Save status */
+.save-status { font-size: 12px; color: var(--muted); }
+.save-status.error { color: #ff6b6b; }
+
+/* Projects screen */
+.picker { max-width: 640px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 16px; }
+.picker h1 { margin: 0; font-size: 24px; }
+.picker code { font-size: 12px; background: var(--panel-2); padding: 2px 6px; border-radius: 4px; }
+.picker-row { display: flex; gap: 8px; }
+.picker input {
+  flex: 1; font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--text);
+}
+.picker button {
+  font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--btn); color: var(--text);
+}
+.picker button.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.picker button:disabled { opacity: 0.5; cursor: default; }
+.project-list { display: flex; flex-direction: column; gap: 8px; }
+.project-card {
+  display: flex !important; justify-content: space-between; align-items: center; text-align: left;
+  padding: 14px 16px !important; background: var(--panel) !important;
+}
+.project-card:hover { border-color: var(--accent) !important; }
+.muted { color: var(--muted); }
+.error { color: #ff6b6b; margin: 0; }
+.center-message { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.center-message button {
+  font: inherit; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--btn); color: var(--text);
+}
+.import-banner {
+  display: flex; align-items: center; gap: 12px; justify-content: space-between;
+  padding: 12px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--panel);
+}
+
+/* Laser pointer (present mode) */
+.laser-layer { position: fixed; inset: 0; z-index: 5; cursor: none; touch-action: none; }
+.presenter.laser .presenter-hud { cursor: auto; }
+.presenter-hud button.laser-btn.active { background: #ff2d2d; color: #fff; }
+
+/* Claude (Excalidraw MCP) controls */
+.claude-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; user-select: none; }
+.claude-toggle input { display: none; }
+.claude-toggle .switch {
+  width: 34px; height: 20px; border-radius: 10px; background: var(--border); position: relative; transition: background 0.15s;
+}
+.claude-toggle .switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; transition: transform 0.15s;
+}
+.claude-toggle.on .switch { background: #d97757; }
+.claude-toggle.on .switch::after { transform: translateX(14px); }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.toolbar .seg button { border: none; border-radius: 0; padding: 5px 10px; font-size: 13px; }
+.toolbar .seg button.active { background: #d97757; color: #fff; }
+.claude-status { font-size: 12px; color: var(--muted); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.claude-status.offline, .claude-status.error { color: #ff6b6b; }
+.slide-item.claude .thumb { box-shadow: 0 0 0 2px #d97757; }
